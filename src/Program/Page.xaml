@@ -1,0 +1,340 @@
+<!--
+  Page.xaml  -  Frame of all pages
+
+  Colors, styles, header, tabs and footer. Page.cs inserts the content of a page at the
+  BODY comment, replaces some colors on the page of the LCD and all of them in the light
+  mode (Appearance.cs).
+
+  Terminal Effects, https://github.com/msto63/Terminal-Effects
+  License: MIT, see LICENSE
+-->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="#0B0E0D">
+  <Grid.Resources>
+    <SolidColorBrush x:Key="Accent"    Color="#3DFF9A"/>
+    <SolidColorBrush x:Key="Amber"     Color="#FFB547"/>
+    <SolidColorBrush x:Key="Card"      Color="#121715"/>
+    <SolidColorBrush x:Key="CardEdge"  Color="#1F2925"/>
+    <SolidColorBrush x:Key="Track"     Color="#24302B"/>
+    <SolidColorBrush x:Key="TextMain"  Color="#D6E5DD"/>
+    <SolidColorBrush x:Key="TextDim"   Color="#5F7268"/>
+
+    <!-- Slider -->
+    <Style x:Key="TrackEmpty" TargetType="RepeatButton">
+      <Setter Property="OverridesDefaultStyle" Value="True"/>
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="IsTabStop" Value="False"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="TrackFilled" TargetType="RepeatButton" BasedOn="{StaticResource TrackEmpty}">
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RepeatButton">
+            <Grid Background="Transparent">
+              <Border Height="4" CornerRadius="2" VerticalAlignment="Center">
+                <Border.Background>
+                  <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#1E7A4C" Offset="0"/>
+                    <GradientStop Color="#3DFF9A" Offset="1"/>
+                  </LinearGradientBrush>
+                </Border.Background>
+              </Border>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Knob" TargetType="Thumb">
+      <Setter Property="OverridesDefaultStyle" Value="True"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Thumb">
+            <Grid Width="16" Height="16" Background="Transparent">
+              <Ellipse x:Name="Glow" Fill="#3DFF9A" Opacity="0.25"/>
+              <Ellipse Fill="#0B0E0D" Stroke="#3DFF9A" StrokeThickness="2" Width="12" Height="12"/>
+              <Ellipse Fill="#3DFF9A" Width="4" Height="4"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Glow" Property="Opacity" Value="0.5"/></Trigger>
+              <Trigger Property="IsDragging"  Value="True"><Setter TargetName="Glow" Property="Opacity" Value="0.75"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="Slider">
+      <Setter Property="IsMoveToPointEnabled" Value="True"/>
+      <Setter Property="IsSnapToTickEnabled" Value="True"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Slider">
+            <Grid Height="22" Background="Transparent">
+              <Border Height="4" CornerRadius="2" Background="{StaticResource Track}" VerticalAlignment="Center"/>
+              <Track x:Name="PART_Track">
+                <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource TrackFilled}" Command="Slider.DecreaseLarge"/></Track.DecreaseRepeatButton>
+                <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource TrackEmpty}" Command="Slider.IncreaseLarge"/></Track.IncreaseRepeatButton>
+                <Track.Thumb><Thumb Style="{StaticResource Knob}"/></Track.Thumb>
+              </Track>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Text box -->
+    <Style TargetType="TextBox">
+      <Setter Property="Background" Value="#0B0E0D"/>
+      <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+      <Setter Property="CaretBrush" Value="{StaticResource Accent}"/>
+      <Setter Property="SelectionBrush" Value="#3DFF9A"/>
+      <Setter Property="BorderBrush" Value="{StaticResource CardEdge}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="FontFamily" Value="Cascadia Mono, Consolas"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Padding" Value="4,3"/>
+      <Setter Property="TextAlignment" Value="Right"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4">
+              <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#3DFF9A"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Buttons -->
+    <Style x:Key="Btn" TargetType="ButtonBase">
+      <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+      <Setter Property="Background" Value="#151C19"/>
+      <Setter Property="BorderBrush" Value="{StaticResource CardEdge}"/>
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="Padding" Value="12,6"/>
+      <Setter Property="Margin" Value="0,0,6,0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ButtonBase">
+            <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="1" CornerRadius="6" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#3DFF9A"/>
+                <Setter Property="Foreground" Value="#3DFF9A"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#183A2A"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="Button" BasedOn="{StaticResource Btn}"/>
+    <Style TargetType="ToggleButton" BasedOn="{StaticResource Btn}">
+      <Style.Triggers>
+        <Trigger Property="IsChecked" Value="True">
+          <Setter Property="Background" Value="#183A2A"/>
+          <Setter Property="BorderBrush" Value="#3DFF9A"/>
+          <Setter Property="Foreground" Value="#3DFF9A"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="IconBtn" TargetType="Button" BasedOn="{StaticResource Btn}">
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Margin" Value="0"/>
+      <Setter Property="Width" Value="26"/>
+      <Setter Property="Height" Value="26"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{StaticResource TextDim}"/>
+    </Style>
+    <Style x:Key="UserThemeBtn" TargetType="Button" BasedOn="{StaticResource Btn}">
+      <Setter Property="BorderBrush" Value="#3A3320"/>
+    </Style>
+
+    <Style x:Key="SmallBtn" TargetType="Button" BasedOn="{StaticResource Btn}">
+      <Setter Property="Padding" Value="8,4"/>
+      <Setter Property="FontSize" Value="11.5"/>
+    </Style>
+    <!-- Off | CRT | LCD; the color of the effect is in Tag -->
+    <Style x:Key="Segment" TargetType="ToggleButton" BasedOn="{StaticResource Btn}">
+      <Setter Property="Padding" Value="0,4"/>
+      <Setter Property="Width" Value="42"/>
+      <Setter Property="FontSize" Value="11.5"/>
+      <Setter Property="Margin" Value="0,0,3,0"/>
+      <Setter Property="Foreground" Value="{StaticResource TextDim}"/>
+      <Style.Triggers>
+        <Trigger Property="IsChecked" Value="True">
+          <Setter Property="Background" Value="#22302A"/>
+          <Setter Property="Foreground" Value="{Binding Tag, RelativeSource={RelativeSource Self}}"/>
+          <Setter Property="BorderBrush" Value="{Binding Tag, RelativeSource={RelativeSource Self}}"/>
+        </Trigger>
+        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.3"/></Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="Tab" TargetType="ToggleButton">
+      <Setter Property="Foreground" Value="{StaticResource TextDim}"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ToggleButton">
+            <Border x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,2" Padding="0,9,0,8">
+              <ContentPresenter HorizontalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{StaticResource TextMain}"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#3DFF9A"/>
+                <Setter Property="Foreground" Value="#3DFF9A"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Combo box -->
+    <Style TargetType="ComboBoxItem">
+      <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBoxItem">
+            <Border x:Name="Bd" Background="Transparent" CornerRadius="4" Padding="9,6">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Bd" Property="Background" Value="#183A2A"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBox">
+            <Grid>
+              <ToggleButton ClickMode="Press" Focusable="False" Margin="0"
+                            IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                <ToggleButton.Template>
+                  <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Bd" Background="#0B0E0D" BorderBrush="{StaticResource CardEdge}" BorderThickness="1" CornerRadius="4">
+                      <Path Data="M0,0 L4,4 L8,0" Stroke="{StaticResource TextDim}" StrokeThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,11,0"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#3DFF9A"/></Trigger>
+                      <Trigger Property="IsChecked" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#3DFF9A"/></Trigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate>
+                </ToggleButton.Template>
+              </ToggleButton>
+              <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" Margin="11,6,28,6" VerticalAlignment="Center" IsHitTestVisible="False"/>
+              <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" Focusable="False" VerticalOffset="4"
+                     IsOpen="{TemplateBinding IsDropDownOpen}">
+                <Border Background="#121715" BorderBrush="#2C3A34" BorderThickness="1" CornerRadius="6" Padding="4"
+                        MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="320">
+                  <ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer>
+                </Border>
+              </Popup>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Tooltip -->
+    <Style TargetType="ToolTip">
+      <Setter Property="Background" Value="#18201C"/>
+      <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+      <Setter Property="BorderBrush" Value="#2C3A34"/>
+      <Setter Property="Padding" Value="8,5"/>
+      <Setter Property="MaxWidth" Value="320"/>
+    </Style>
+
+    <!-- Narrow scroll bar -->
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="8"/>
+      <Setter Property="MinWidth" Value="8"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Track x:Name="PART_Track" IsDirectionReversed="True">
+              <Track.Thumb>
+                <Thumb>
+                  <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb"><Border CornerRadius="3" Background="#26332D" Margin="2,0"/></ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+              </Track.Thumb>
+            </Track>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+  </Grid.Resources>
+
+  <Grid.RowDefinitions>
+    <RowDefinition Height="Auto"/>
+    <RowDefinition Height="Auto"/>
+    <RowDefinition Height="*"/>
+    <RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+
+  <!-- Header: drawn by the effect itself, so it looks like the Terminal -->
+  <Grid x:Name="Header" Grid.Row="0" Height="126" ClipToBounds="True">
+    <Image x:Name="HeaderImage" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+  </Grid>
+
+  <Border Grid.Row="1" Background="#0E1311" BorderBrush="#18201C" BorderThickness="0,0,0,1">
+    <UniformGrid Rows="1">
+      <ToggleButton x:Name="ProfilesTab" Content="Profiles" Style="{StaticResource Tab}"/>
+      <ToggleButton x:Name="CrtTab" Content="CRT Effect" Style="{StaticResource Tab}"/>
+      <ToggleButton x:Name="LcdTab" Content="LCD Effect" Style="{StaticResource Tab}"/>
+      <ToggleButton x:Name="SettingsTab" Content="Settings" Style="{StaticResource Tab}"/>
+    </UniformGrid>
+  </Border>
+
+  <!--BODY-->
+
+  <!-- Footer -->
+  <Border Grid.Row="3" Background="#0E1311" BorderBrush="#18201C" BorderThickness="0,1,0,0" Padding="22,10">
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="Auto"/>
+      </Grid.ColumnDefinitions>
+      <TextBlock x:Name="StatusText" Foreground="{StaticResource TextDim}" FontSize="11.5" VerticalAlignment="Center"
+                 TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+      <StackPanel Grid.Column="1" Orientation="Horizontal">
+        <TextBlock x:Name="ManualText" Text="Manual" Foreground="{StaticResource Accent}" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,12,0" Cursor="Hand"/>
+        <TextBlock x:Name="VersionText" Foreground="{StaticResource TextDim}" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,12,0" Cursor="Hand"/>
+        <Button x:Name="UndoBtn" Content="Revert" Visibility="Collapsed"/>
+        <ToggleButton x:Name="TopBtn" Content="On Top" Margin="0"/>
+      </StackPanel>
+    </Grid>
+  </Border>
+</Grid>

@@ -1,0 +1,57 @@
+<!--
+  EffectPage.xaml  -  Content of the pages "CRT Effect" and "LCD Effect"
+
+  Inserted into Page.xaml. EffectPage.cs adds the themes and the rows of the parameters.
+
+  Terminal Effects, https://github.com/msto63/Terminal-Effects
+  License: MIT, see LICENSE
+-->
+<Grid Grid.Row="2">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <!-- Themes -->
+    <Border Grid.Row="0" Padding="22,14,22,12">
+      <StackPanel>
+        <TextBlock Text="SHOWN IN" Foreground="{StaticResource TextDim}" FontSize="10.5" FontWeight="SemiBold" Margin="0,0,0,6"/>
+        <Grid x:Name="UsedPanel" Margin="0,0,0,14">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <ComboBox x:Name="UsedBox"/>
+          <Button x:Name="TabBtn" Grid.Column="1" Content="New Tab" Margin="6,0,0,0"/>
+          <Button x:Name="WindowBtn" Grid.Column="2" Content="New Window" Margin="6,0,0,0"/>
+        </Grid>
+        <DockPanel x:Name="UnusedPanel" Margin="0,0,0,14" Visibility="Collapsed">
+          <Button x:Name="ChooseBtn" DockPanel.Dock="Right" Content="Choose Profiles" Margin="6,0,0,0"/>
+          <TextBlock Text="No profile uses this effect yet." Foreground="{StaticResource Amber}" FontSize="12.5" VerticalAlignment="Center"/>
+        </DockPanel>
+        <TextBlock Text="THEMES" Foreground="{StaticResource TextDim}" FontSize="10.5" FontWeight="SemiBold" Margin="0,0,0,6"/>
+        <WrapPanel x:Name="BuiltinPanel"/>
+        <WrapPanel x:Name="UserPanel" Margin="0,2,0,0"/>
+        <Grid Margin="0,6,0,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <Grid>
+            <TextBox x:Name="ThemeName" TextAlignment="Left" FontFamily="Segoe UI" Foreground="{StaticResource TextMain}" Padding="8,5"/>
+            <TextBlock x:Name="ThemeHint" Foreground="{StaticResource TextDim}" FontSize="12.5" Margin="11,0,0,0"
+                       VerticalAlignment="Center" IsHitTestVisible="False"/>
+          </Grid>
+          <Button x:Name="SaveThemeBtn" Grid.Column="1" Content="Save as Theme" Margin="6,0,0,0"/>
+          <Button x:Name="ThemeDirBtn" Grid.Column="2" Content="Folder" Margin="6,0,0,0"/>
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <!-- Parameters -->
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="16,0,8,0">
+      <StackPanel x:Name="ParamPanel" Margin="0,0,6,12"/>
+    </ScrollViewer>
+</Grid>

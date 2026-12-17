@@ -1,0 +1,35 @@
+Licenses of the fonts in Terminal Effects
+=================================================
+
+The program, its shaders and the fonts "WT LCD 5x7" and "WT LCD 6x8" are
+available under the MIT License. The CRT shader is based on wt-crt-effect by
+hanachiru, https://github.com/hanachiru/wt-crt-effect, which is available under
+the same license, Copyright (c) 2026 wt-crt-effect contributors.
+
+The following fonts are adapted from the "Ultimate Oldschool PC Font Pack" v2.2,
+(c) 2016-2020 VileR, https://int10h.org/oldschool-pc-fonts/
+
+    WT DOS MDA 9x14         from PxPlus_IBM_MDA
+    WT DOS CGA 8x8          from PxPlus_IBM_CGA-2y
+    WT DOS CGA Alt 8x8      from PxPlus_IBM_CGAthin-2y
+    WT DOS EGA 8x14         from PxPlus_IBM_EGA_8x14
+    WT DOS VGA 8x16         from PxPlus_IBM_VGA_8x16
+    WT DOS VGA 9x16         from PxPlus_IBM_VGA_9x16
+    WT LCD 8x8 Single       from Px437_ToshibaTxL2_8x8
+    WT LCD 8x8 Double       from Px437_ToshibaTxL1_8x8
+    WT LCD 8x16             from PxPlus_ToshibaTxL1_8x16
+
+Changes: The WT DOS fonts were renamed, their characters are unchanged. In the
+WT LCD fonts the pixels were turned into separate dots, and characters missing
+in the original were added.
+
+The pack and these adapted fonts, including the text files with their dots, are
+licensed under the Creative Commons Attribution-ShareAlike 4.0 International
+License (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/
+They come without warranty, see section 5 of the license. Its full text is in
+LICENSE-CC-BY-SA-4.0.txt and, in the installed program, below. This license
+covers the fonts only, not the program that contains them.
+
+VileR does not endorse this project. Names of companies and devices only tell
+where a design comes from. They belong to their owners, who have no connection
+to this project.

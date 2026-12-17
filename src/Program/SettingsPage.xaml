@@ -1,0 +1,55 @@
+<!--
+  SettingsPage.xaml  -  Content of the page "Settings"
+
+  Inserted into Page.xaml. SettingsPage.cs connects the buttons and fills in the version.
+
+  Terminal Effects, https://github.com/msto63/Terminal-Effects
+  License: MIT, see LICENSE
+-->
+<Grid Grid.Row="2">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="16,0,8,0">
+    <StackPanel Margin="6,14,12,12">
+
+      <!-- Appearance -->
+      <TextBlock Text="APPEARANCE" Foreground="{StaticResource TextDim}" FontSize="10.5" FontWeight="SemiBold" Margin="0,0,0,6"/>
+      <Border Background="{StaticResource Card}" BorderBrush="{StaticResource CardEdge}" BorderThickness="1" CornerRadius="10"
+              Padding="16,12" Margin="0,0,0,18">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+            <TextBlock Text="Colors of this window" Foreground="{StaticResource TextMain}" FontSize="13"/>
+            <TextBlock Text="System follows the app mode of Windows. The effects in Windows Terminal are not affected."
+                       Foreground="{StaticResource TextDim}" FontSize="10.5" TextWrapping="Wrap" Margin="0,2,0,0"/>
+          </StackPanel>
+          <StackPanel x:Name="ModePanel" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+            <ToggleButton x:Name="DarkBtn" Content="Dark" Style="{StaticResource Segment}" Width="58"/>
+            <ToggleButton x:Name="LightBtn" Content="Light" Style="{StaticResource Segment}" Width="58"/>
+            <ToggleButton x:Name="SystemBtn" Content="System" Style="{StaticResource Segment}" Width="58" Margin="0"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- About -->
+      <TextBlock Text="ABOUT" Foreground="{StaticResource TextDim}" FontSize="10.5" FontWeight="SemiBold" Margin="0,0,0,6"/>
+      <Border Background="{StaticResource Card}" BorderBrush="{StaticResource CardEdge}" BorderThickness="1" CornerRadius="10" Padding="16,14">
+        <StackPanel>
+          <TextBlock Text="Terminal Effects" Foreground="{StaticResource TextMain}" FontSize="15" FontWeight="SemiBold"/>
+          <TextBlock x:Name="AboutVersion" Foreground="{StaticResource TextDim}" FontSize="11.5" Margin="0,1,0,0"/>
+          <TextBlock Foreground="{StaticResource TextMain}" FontSize="12.5" TextWrapping="Wrap" Margin="0,10,0,0"
+                     Text="Free software under the MIT License, provided &quot;as is&quot; and without warranty of any kind. You use it at your own risk."/>
+          <TextBlock Foreground="{StaticResource TextDim}" FontSize="11.5" TextWrapping="Wrap" Margin="0,8,0,0"
+                     Text="The CRT shader is based on wt-crt-effect by hanachiru, and cool-retro-term by Filippo Scognamiglio was the inspiration. The DOS fonts are adapted from the Ultimate Oldschool PC Font Pack by VileR, CC BY-SA 4.0. Terminal Effects is not affiliated with Microsoft."/>
+          <WrapPanel Margin="0,14,0,0">
+            <Button x:Name="AboutBtn" Content="Thank You, Licenses, Disclaimer" Margin="0,0,6,6"/>
+            <Button x:Name="LicenseBtn" Content="License Texts" Margin="0,0,6,6"/>
+            <Button x:Name="RepoBtn" Content="Project on GitHub" Margin="0,0,6,6"/>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</Grid>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<!--
+  manual.html  -  Template of the manual
+
+  build-manual.ps1 fills in the double braces and creates dist/Manual.html, which the setup
+  installs next to the program. The page has the two looks of the program: the CRT is its dark
+  mode and the LCD its light mode.
+
+  Terminal Effects, https://github.com/msto63/Terminal-Effects
+  License: MIT, see LICENSE
+-->
+<html lang="en" data-mode="crt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal Effects manual</title>
+<script>
+// Before the page appears: the look chosen last time, otherwise the one that matches Windows
+{
+  let mode = null;
+  try { mode = localStorage.getItem('wte-manual'); } catch (e) { }
+  if (mode !== 'crt' && mode !== 'lcd') mode = matchMedia('(prefers-color-scheme: light)').matches ? 'lcd' : 'crt';
+  document.documentElement.dataset.mode = mode;
+}
+</script>
+<style>
+@font-face { font-family: "Manual CRT"; src: url("{{font:WTDOSVGA9x16.ttf}}"); }
+@font-face { font-family: "Manual LCD"; src: url("{{font:WTLCD5x7-Regular.ttf}}"); }
+
+/* --- The two looks ------------------------------------------------------- */
+:root {
+  --bg: #08100c; --panel: #0d1712; --line: #20342a; --ink: #c6ddd1; --dim: #8aa899; --strong: #f0fff6;
+  --accent: #3dff9a; --note: #ffb547; --title: "Manual CRT"; --glow: 0 0 .28em rgb(61 255 154 / .55);
+  color-scheme: dark;
+}
+:root[data-mode=lcd] {
+  --bg: #a9b09e; --panel: #b5bcab; --line: #8a9281; --ink: #20222f; --dim: #3b404b; --strong: #14151f;
+  --accent: #26283c; --note: #7a1f1a; --title: "Manual LCD"; --glow: .045em .06em .02em rgb(38 40 60 / .28);
+  color-scheme: light;
+}
+
+/* --- Base ------------------------------------------------------------------ */
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 76px; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16.5px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { color: var(--strong); }
+:focus-visible { outline: 2px solid var(--note); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--title), "Cascadia Mono", Consolas, monospace; font-weight: 400; color: var(--accent); text-shadow: var(--glow); line-height: 1.08; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(40px, 5.4vw, 64px); }
+h2 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 20px; }
+h3 { font-size: 32px; margin: 56px 0 14px; }
+h4 { font-size: 17px; color: var(--strong); margin: 30px 0 8px; }
+p, ul, ol { max-width: 68ch; margin: 0 0 16px; }
+li { margin-bottom: 7px; }
+b { color: var(--strong); font-weight: 650; }
+code, kbd, pre { font-family: "Cascadia Mono", Consolas, monospace; font-size: .88em; }
+code { overflow-wrap: anywhere; color: var(--strong); }
+kbd { border: 1px solid var(--dim); border-bottom-width: 3px; border-radius: 5px; padding: 1px 7px; color: var(--strong); }
+pre { background: #050a07; color: #c6ddd1; border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 0 0 16px; }
+pre code { color: inherit; overflow-wrap: normal; }
+
+/* --- Bar at the top ---------------------------------------------------------- */
+.bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 20px; padding: 10px max(4vw, 18px); background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar a.name { font-family: var(--title), monospace; font-size: 24px; line-height: 1; text-decoration: none; text-shadow: var(--glow); white-space: nowrap; }
+.look { margin-left: auto; display: flex; gap: 6px; }
+.look button { font: 600 15px/1 "Segoe UI", system-ui, sans-serif; min-height: 40px; min-width: 60px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--dim); cursor: pointer; }
+.look button[aria-pressed=true] { color: var(--strong); border-color: var(--accent); }
+
+/* --- Title with the two devices ------------------------------------------------ */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 84px); align-items: center; padding: clamp(28px, 4.5vw, 64px) max(4vw, 18px); max-width: 1440px; margin: auto; }
+.hero p { font-size: 19px; margin: 22px 0 0; max-width: 46ch; }
+[data-mode=crt] .lcd, [data-mode=lcd] .crt { display: none; }
+.crt .case { background: linear-gradient(#d8d0bb, #b8ae96); border-radius: 26px; padding: 5.5% 5.5% 3%; box-shadow: inset 0 2px 0 #efe9d8, inset 0 -10px 18px rgb(60 50 30 / .35), 0 30px 60px rgb(0 0 0 / .6); }
+.crt .tube { background: #000; border-radius: 5% / 6.5%; padding: 2.2%; box-shadow: inset 0 0 0 3px #1c1b17, 0 0 0 9px #8d846f, 0 0 60px rgb(61 255 154 / .18); }
+.crt .tube img { border-radius: 4% / 5.5%; width: 100%; }
+.crt .panel { display: flex; align-items: center; gap: 14px; padding: 4.5% 1% 0; color: #4a4433; font: 600 14px/1 "Segoe UI", sans-serif; }
+.crt .led { margin-left: auto; width: 12px; height: 12px; border-radius: 50%; background: #3dff9a; box-shadow: 0 0 9px #3dff9a; }
+.crt .knob { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(90deg, transparent 46%, #26231b 46% 54%, transparent 54%) top/100% 48% no-repeat, linear-gradient(#8d846f, #615a48); }
+.crt .foot { height: 26px; width: 46%; margin: auto; background: linear-gradient(#7d745f, #a79d86); border-radius: 0 0 12px 12px; }
+.lcd .lid { background: linear-gradient(#4b4d55, #33353b); border-radius: 18px 18px 6px 6px; padding: 5% 6% 4%; box-shadow: inset 0 2px 0 #6a6d77; }
+.lcd .lid img { border-radius: 4px; width: 100%; box-shadow: 0 0 0 5px #1b1c20; }
+.lcd .lid span { display: block; padding-top: 4%; color: #c9ccd3; font: 600 14px/1 "Segoe UI", sans-serif; }
+.lcd .hinge { height: 12px; margin: 0 7%; background: #1f2024; }
+.lcd .keys { background: linear-gradient(#5a5c65, #3a3c43); border-radius: 6px 6px 18px 18px; padding: 3% 4%; display: grid; grid-template-columns: repeat(14, 1fr); gap: 5px; box-shadow: 0 26px 46px rgb(30 35 25 / .45); }
+.lcd .keys i { height: clamp(10px, 1.7vw, 22px); border-radius: 4px; background: linear-gradient(#d9dad6, #b4b5b0); box-shadow: 0 2px 0 #75766f; }
+.lcd .keys i:last-child { grid-column: 4 / span 8; }
+
+/* --- Contents and sections ------------------------------------------------------- */
+.page { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); max-width: 1440px; margin: auto; padding: 0 max(4vw, 18px) 60px; }
+.toc { position: sticky; top: 84px; align-self: start; max-height: calc(100vh - 100px); overflow-y: auto; }
+.toc a { display: block; padding: 6px 0 6px 14px; border-left: 2px solid var(--line); color: var(--dim); text-decoration: none; font-size: 15.5px; }
+.toc a:hover, .toc a.here { color: var(--strong); border-color: var(--accent); }
+section { padding: 30px 0 46px; }
+section + section { border-top: 1px solid var(--line); padding-top: 54px; }
+.steps { list-style: none; padding: 0; counter-reset: step; max-width: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 26px; }
+.steps li { counter-increment: step; }
+.steps li::before { content: counter(step); display: block; font: 64px/1 var(--title), monospace; color: var(--accent); text-shadow: var(--glow); }
+.note { border: 1px solid var(--note); border-radius: 10px; padding: 14px 18px; max-width: 72ch; margin: 0 0 18px; }
+.note b:first-child { color: var(--note); }
+.shot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: clamp(22px, 3.5vw, 56px); align-items: start; }
+.shot > img { border-radius: 10px; box-shadow: 0 16px 40px rgb(0 0 0 / .4); }
+.shot dl { margin: 0; }
+dt { color: var(--strong); font-weight: 650; }
+dd { margin: 0 0 14px; max-width: 64ch; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 28px 22px; margin: 22px 0; }
+figure { margin: 0; }
+figure img { width: 100%; border-radius: 8px; }
+figcaption { padding-top: 9px; font-size: 15.5px; line-height: 1.5; }
+figcaption b { display: block; }
+.two { columns: 2 340px; column-gap: clamp(28px, 4vw, 60px); margin: 0; }
+.two dd { break-before: avoid; break-inside: avoid; }
+.fonts { columns: 2 280px; padding-left: 20px; max-width: none; }
+
+/* --- Tables of the settings --------------------------------------------------------- */
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: 9px 16px 9px 0; border-bottom: 1px solid var(--line); }
+thead th { color: var(--dim); font-weight: 400; }
+tbody th { width: 23%; color: var(--strong); font-weight: 600; }
+tbody th code { display: block; font-weight: 400; font-size: 12.5px; color: var(--dim); }
+td:nth-child(2) { width: 21%; } td:nth-child(3) { width: 13%; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--c); border: 1px solid var(--dim); margin-right: 7px; vertical-align: -1px; }
+details { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; padding: 13px 0; color: var(--strong); font-weight: 600; }
+details > :not(summary) { margin-left: 18px; }
+footer { border-top: 1px solid var(--line); padding: 26px max(4vw, 18px) 40px; color: var(--dim); font-size: 14.5px; }
+footer p { max-width: 1400px; margin: 0 auto 8px; }
+
+@media (max-width: 1020px) {
+  .page { display: block; }
+  .toc { position: static; display: flex; gap: 4px 18px; flex-wrap: wrap; max-height: none; padding: 4px 0 22px; }
+  .toc a { border: 0; padding: 5px 0; text-decoration: underline; text-underline-offset: .25em; }
+}
+@media (max-width: 800px) {
+  .hero, .shot { grid-template-columns: minmax(0, 1fr); }
+  .bar a.name { font-size: 18px; }
+  h3 { font-size: 26px; }
+}
+@media (max-width: 620px) {
+  thead { display: none; }
+  table, tbody, tr, th, td { display: block; width: auto !important; }
+  tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  th, td { border: 0; padding: 2px 0; }
+  td::before { content: attr(data-l) ": "; color: var(--dim); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  :root, :root[data-mode] { --bg: #fff; --panel: #fff; --ink: #000; --dim: #444; --strong: #000; --accent: #000; --line: #bbb; --glow: none; }
+  .bar, .toc, .hero > div:last-child { display: none; }
+  .page, .hero { display: block; padding: 0; }
+  figure, tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="name" href="#top">Terminal Effects manual</a>
+  <div class="look" role="group" aria-label="Look of this manual">
+    <button type="button" data-look="crt" title="Show this manual on a CRT">CRT</button>
+    <button type="button" data-look="lcd" title="Show this manual on an LCD">LCD</button>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div>
+    <h1>Your shell on a 1980s display</h1>
+    <p>Terminal Effects turns Windows Terminal into a glowing CRT or the LCD of an early laptop. You choose the effect for each profile and see every change right away.</p>
+    <p>This manual has both looks, too. Try the switch at the top right.</p>
+  </div>
+  <div>
+    <div class="crt" aria-hidden="true">
+      <div class="case"><div class="tube"><img src="{{image:hero-crt}}" alt=""></div><div class="panel">Terminal Effects<span class="led"></span><span class="knob"></span><span class="knob"></span></div></div>
+      <div class="foot"></div>
+    </div>
+    <div class="lcd" aria-hidden="true">
+      <div class="lid"><img src="{{image:hero-lcd}}" alt=""><span>Terminal Effects</span></div>
+      <div class="hinge"></div>
+      <div class="keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+<nav class="toc" aria-label="Contents">
+  <a href="#start">First steps</a>
+  <a href="#window">The window</a>
+  <a href="#profiles">Profiles</a>
+  <a href="#crt">CRT effect</a>
+  <a href="#crt-settings">CRT settings</a>
+  <a href="#lcd">LCD effect</a>
+  <a href="#lcd-settings">LCD settings</a>
+  <a href="#settings">Settings</a>
+  <a href="#themes">Your own themes</a>
+  <a href="#recipes">Recipes</a>
+  <a href="#command-line">Command line</a>
+  <a href="#problems">Solving problems</a>
+  <a href="#computer">What is changed</a>
+  <a href="#limits">Please note</a>
+  <a href="#about">About</a>
+</nav>
+
+<div>
+<section id="start">
+  <h2>First steps</h2>
+  <ol class="steps">
+    <li><b>Install.</b> Run <code>Terminal-Effects-Setup.exe</code>. It installs for your user account only and does not need administrator rights.</li>
+    <li><b>Choose an effect.</b> Start Terminal Effects from the Start menu. On the page <i>Profiles</i>, click <i>CRT</i> or <i>LCD</i> next to a shell.</li>
+    <li><b>Open it.</b> <i>Tab</i> or <i>Window</i> in the same row opens the shell with its effect. Terminals that are already open change at once.</li>
+  </ol>
+  <p>The program is not code-signed, so Windows SmartScreen may warn about the setup. Windows Terminal itself must have been started at least once, because it creates its settings then.</p>
+  <p>You can close the window of the program at any time. The effects stay, they do not need it.</p>
+</section>
+
+<section id="window">
+  <h2>The window</h2>
+  <dl class="two">
+    <dt>Header</dt><dd>A preview that is drawn with the current settings. It shows the name of the theme, or <i>Custom Values</i>.</dd>
+    <dt>Tabs</dt><dd>The profiles, one page for each effect, and the settings of the program.</dd>
+    <dt>Status line</dt><dd>At the bottom left. It confirms what was saved and tells you if something is still missing.</dd>
+    <dt>Manual</dt><dd>Opens this page. <kbd>F1</kbd> does the same.</dd>
+    <dt>Version</dt><dd>Click it to read the licenses of the program and its fonts.</dd>
+    <dt>Revert</dt><dd>Sets all values of the effect back to what they were when the program was opened.</dd>
+    <dt>On Top</dt><dd>Keeps the window above all others, so you can watch a terminal while you move the sliders.</dd>
+  </dl>
+</section>
+
+<section id="profiles">
+  <h2>Profiles</h2>
+  <div class="shot">
+    <dl>
+      <dt>Off, CRT, LCD</dt><dd>The effect of one profile. What an effect replaces, such as font and colors, is remembered and put back when you switch it off.</dd>
+      <dt>All profiles</dt><dd>Sets the effect of all profiles at once.</dd>
+      <dt>Everything else</dt><dd>Stands for profiles that are added later and for programs that run in Windows Terminal without a profile. The LCD is not available here, because it needs a font of its own.</dd>
+      <dt>Tab, Window</dt><dd>Open the profile in a new tab of the Terminal window you used last, or in a new window.</dd>
+      <dt>No profile yet</dt><dd>The shell is installed, but Windows Terminal has no profile for it. One is added as soon as you choose an effect or open it.</dd>
+      <dt>Uses another shader</dt><dd>You have set a shader of your own. It is remembered if you choose an effect here, and put back when you uninstall the program.</dd>
+      <dt>Add a profile</dt><dd>Creates a further profile for a shell, for example to use the Command Prompt with and without the LCD. The × at the end of its row deletes it again.</dd>
+    </dl>
+    <img src="{{image:window-profiles}}" alt="The page Profiles with a list of shells and the switch Off, CRT, LCD for each" loading="lazy">
+  </div>
+</section>
+
+<section id="crt">
+  <h2>CRT effect</h2>
+  <div class="shot">
+    <div>
+      <p>A cathode-ray tube draws the picture line by line with an electron beam. The phosphor glows, the glass is curved, and the signal is never perfect. Each of these things has its own settings.</p>
+      <p>Begin with a <b>theme</b> and change what you do not like. All profiles with the CRT share the same settings.</p>
+      <h4>Working with the sliders</h4>
+      <ul>
+        <li>Changes are saved by themselves and appear in the terminal after a moment.</li>
+        <li>Values that differ from the default are amber on this page. The arrow next to them restores the default.</li>
+        <li>Type exact values into the fields: <kbd>Enter</kbd> applies, <kbd>Esc</kbd> reverts, <kbd>↑</kbd> and <kbd>↓</kbd> change them by one step. Values beyond the end of the slider are possible, too.</li>
+      </ul>
+    </div>
+    <img src="{{image:window-crt}}" alt="The page CRT Effect with themes, font and sliders" loading="lazy">
+  </div>
+
+  <h3>What the settings do</h3>
+  <p>The same screen each time, with one effect turned up high. Normally you would use much less of it.</p>
+  <div class="gallery">
+    <figure><img src="{{image:plain}}" alt="Plain terminal text" loading="lazy"><figcaption><b>Without effect</b> for comparison.</figcaption></figure>
+    <figure><img src="{{image:scanlines}}" alt="Text with dark horizontal lines" loading="lazy"><figcaption><b>Scanlines</b> Dark gaps between the lines. <i>Intensity</i> sets how dark, <i>Density</i> how fine they are.</figcaption></figure>
+    <figure><img src="{{image:fade}}" alt="The same lines, weaker on bright text" loading="lazy"><figcaption><b>Fade on Text</b> The same scanlines, but bright text closes the gaps and stays easy to read.</figcaption></figure>
+    <figure><img src="{{image:bloom}}" alt="Text with a strong glow" loading="lazy"><figcaption><b>Bloom</b> Bright characters shine into their surroundings in their own color.</figcaption></figure>
+    <figure><img src="{{image:curvature}}" alt="Picture that bulges like a sphere" loading="lazy"><figcaption><b>Curvature</b> The glass bulges. <i>Zoom</i> below 1 keeps the corners visible.</figcaption></figure>
+    <figure><img src="{{image:monochrome}}" alt="All text in amber" loading="lazy"><figcaption><b>Monochrome</b> One color for everything. Choose it as <i>Phosphor Color</i>.</figcaption></figure>
+    <figure><img src="{{image:mask}}" alt="Text with fine colored stripes" loading="lazy"><figcaption><b>RGB Mask</b> The red, green and blue stripes of a color tube. Takes away light, so raise the brightness.</figcaption></figure>
+    <figure><img src="{{image:fringe}}" alt="Text with colored edges" loading="lazy"><figcaption><b>Color Fringe</b> Red and blue do not quite meet, mostly towards the edges.</figcaption></figure>
+    <figure><img src="{{image:blur}}" alt="Blurred text" loading="lazy"><figcaption><b>Blur</b> The beam is not perfectly focused.</figcaption></figure>
+    <figure><img src="{{image:vignette}}" alt="Gray screen with dark edges" loading="lazy"><figcaption><b>Vignette and Black Level</b> Darker edges, and a screen that is never completely black.</figcaption></figure>
+    <figure><img src="{{image:noise}}" alt="Text with picture noise" loading="lazy"><figcaption><b>Noise</b> The snow of a weak signal. <i>Flicker</i> lets the brightness vary as well.</figcaption></figure>
+    <figure><img src="{{image:glow-line}}" alt="A bright band across the screen" loading="lazy"><figcaption><b>Glow Line</b> A bright band moves down the screen again and again.</figcaption></figure>
+    <figure><img src="{{image:sync-loss}}" alt="Picture distorted sideways" loading="lazy"><figcaption><b>Sync Loss and Jitter</b> Now and then the picture is distorted sideways, or its lines tremble.</figcaption></figure>
+  </div>
+
+  <h3>Themes</h3>
+  <div class="gallery">{{themes:crt}}</div>
+
+  <h3>Font</h3>
+  <p>By default each profile keeps its own font. On this page you can choose one for all profiles with the CRT: any installed monospaced font, or one of the DOS fonts that come with the program.</p>
+  <ul class="fonts">{{dosfonts}}</ul>
+  <p>DOS fonts consist of dots. With <i>Small</i>, <i>Medium</i> and <i>Large</i> each dot covers whole pixels of your screen, so they are perfectly sharp. <i>Font Size</i> sets any other size.</p>
+  <p><b>Align to Text</b> lets the scanlines cross every line of text at the same places. The program must know the height of a line for that, so choose a font and a font size on this page as well.</p>
+</section>
+
+<section id="crt-settings">
+  <h2>CRT settings</h2>
+  <p>All settings in the order of the page. The name in small letters is the one in the shader file and in saved themes.</p>
+  {{settings:crt}}
+</section>
+
+<section id="lcd">
+  <h2>LCD effect</h2>
+  <div class="shot">
+    <div>
+      <p>A liquid crystal display does not glow. It is a pane of glass with dark dots that cast a shadow on the reflector behind it. The unlit dots are faintly visible as well.</p>
+      <p>The LCD needs a font whose characters consist of separate dots. The program installs its own ones and sets them in the profiles with this effect. When you switch it off, font and colors are put back.</p>
+      <p>An LCD of that time has no colors, so colored text becomes a shade of the dot color. <i>Gray Text</i> sets how strong it appears.</p>
+      <p><b>Inverted</b> shows light dots on a dark display and works with every theme.</p>
+    </div>
+    <img src="{{image:window-lcd}}" alt="The page LCD Effect with themes, display and sliders" loading="lazy">
+  </div>
+
+  <h3>Displays</h3>
+  <p><i>Display</i> chooses the kind of device. <i>Small</i>, <i>Medium</i> and <i>Large</i> set font and dots together, so that each dot covers whole pixels of your screen.</p>
+  <div class="gallery">{{displays}}
+  <figure><img src="{{image:display-inverted}}" alt="Light text on a dark display" loading="lazy"><figcaption><b>Inverted</b> Light on dark, here on the late laptop.</figcaption></figure></div>
+
+  <h3>Themes</h3>
+  <div class="gallery">{{themes:lcd}}</div>
+</section>
+
+<section id="lcd-settings">
+  <h2>LCD settings</h2>
+  {{settings:lcd}}
+</section>
+
+<section id="settings">
+  <h2>Settings</h2>
+  <div class="shot">
+    <div>
+      <p>The last tab belongs to the program itself.</p>
+      <dl>
+        <dt>Dark, Light, System</dt><dd>The colors of this window. <i>Dark</i> is the default. <i>System</i> follows <i>Choose your app mode</i> in the settings of Windows and changes along with it. The header stays dark in every mode, because it shows a screen. The effects in Windows Terminal are not affected.</dd>
+        <dt>About</dt><dd>The version and the license in brief. <b>Thank You, Licenses, Disclaimer</b> opens the chapter <a href="#about">About</a> of this manual, <b>License Texts</b> the full licenses of the program and its fonts, and <b>Project on GitHub</b> the page of the project.</dd>
+      </dl>
+    </div>
+    <img src="{{image:window-settings}}" alt="The page Settings in the light colors, with the switch Dark, Light, System" loading="lazy">
+  </div>
+</section>
+
+<section id="themes">
+  <h2>Your own themes</h2>
+  <p>Type a name into the field below the themes and click <b>Save as Theme</b>. Saving with the same name replaces the theme, the × next to it deletes it.</p>
+  <ul>
+    <li>A theme of the CRT contains all values including font and font size, except for the margin.</li>
+    <li>A theme of the LCD contains all values including display and font size, except for margin and inversion.</li>
+    <li>The built-in themes never change your font, display, margin or inversion.</li>
+  </ul>
+  <p><b>Folder</b> opens the place where the themes are kept. Each one is a small JSON file that you can copy to another computer or give to others.</p>
+</section>
+
+<section id="recipes">
+  <h2>Recipes</h2>
+  <dl class="two">
+    <dt>An MS-DOS prompt of 1987</dt><dd>CRT, theme <i>Subtle</i>, font <i>VGA 9x16</i>, size <i>Medium</i>, then <i>Align to Text</i> on.</dd>
+    <dt>Strong scanlines that stay readable</dt><dd>Set <i>Intensity</i> to 1 and <i>Density</i> to 0.5. Raise <i>Fade on Text</i> until you like the text, about 0.5 is a good start.</dd>
+    <dt>Calm and easy on the battery</dt><dd>Set everything under <i>Interference</i> and the <i>Drift</i> of the scanlines to 0. Windows Terminal then only draws when the text changes. The LCD never moves.</dd>
+    <dt>A green terminal of a computer center</dt><dd>CRT, theme <i>Green Monitor</i>, font <i>MDA 9x14</i>.</dd>
+    <dt>Pocket computer</dt><dd>LCD, display <i>Pocket</i>, theme <i>Sharp PC-1401</i>, size <i>Large</i>, in a small window.</dd>
+    <dt>The same shell with and without an effect</dt><dd>Use <i>Add a profile</i> on the page Profiles and leave the original profile on <i>Off</i>.</dd>
+  </dl>
+</section>
+
+<section id="command-line">
+  <h2>Command line</h2>
+  <p>The effect of all profiles can be set without opening the window, for example from a script. In PowerShell:</p>
+  <pre><code>&amp; "$env:LOCALAPPDATA\Programs\Terminal Effects\Terminal Effects.exe" /all crt</code></pre>
+  <dl>
+    <dt><code>/all crt</code>, <code>/all lcd</code>, <code>/all off</code></dt><dd>Set the effect of all profiles.</dd>
+    <dt><code>/uninstall</code></dt><dd>Removes the effects and the program. With <code>/silent</code> it does not ask.</dd>
+  </dl>
+  <p>The setup installs without a window with <code>/silent</code>. Add <code>/desktop</code> for a shortcut on the desktop.</p>
+</section>
+
+<section id="problems">
+  <h2>Solving problems</h2>
+  <details open><summary>Windows Terminal says that a font was not found, or the LCD has no dots</summary>
+    <p>Close all windows of Windows Terminal once. It only knows fonts that were installed before it was started. The status line reminds you as long as this is necessary.</p></details>
+  <details><summary>Some characters on the LCD have no dots</summary>
+    <p>The fonts contain ASCII, German, common Western European letters and some symbols, and all displays except for <i>Pocket</i> also have boxes and blocks. Other characters come from another font.</p></details>
+  <details><summary>The gaps between the dots are hardly visible</summary>
+    <p>On screens with a scale of 100 % there are too few pixels for the gaps of small characters. Choose a larger size.</p></details>
+  <details><summary>The picture is too dark</summary>
+    <p>Scanlines and RGB mask take away light. Raise <i>Brightness</i>, or use less of them. <i>Fade on Text</i> makes bright text brighter without changing the background.</p></details>
+  <details><summary>The scanlines form rings or waves</summary>
+    <p>This is a moiré pattern between the lines and the pixels of your screen. Set <i>Curvature</i> to 0, or change <i>Density</i> a little.</p></details>
+  <details><summary>The CRT needs a lot of power</summary>
+    <p>As long as something moves, Windows Terminal draws the picture again and again. If you set everything under <i>Interference</i> and the <i>Drift</i> of the scanlines to 0, it only draws when the text changes.</p></details>
+  <details><summary>Nothing happens when I move a slider</summary>
+    <p>Look at the status line. Perhaps no profile uses the effect yet, or the setting depends on another one: the glow does not change while <i>Bloom</i> is 0.</p></details>
+  <details><summary>I want my old settings of Windows Terminal back</summary>
+    <p>Switch the effects off, that puts everything back. If that is not enough, close Windows Terminal and replace <code>settings.json</code> by one of the backups described in the next section.</p></details>
+</section>
+
+<section id="computer">
+  <h2>What is changed</h2>
+  <p>The program only changes files of your user account.</p>
+  <dl>
+    <dt>Settings of Windows Terminal</dt><dd><code>settings.json</code> gets the path of the shader. Profiles with an effect also get a margin (<code>padding</code>) and a background picture with the color of the screen, a font if you choose one, and with the LCD a color scheme and a cursor. Comments and formatting stay as they are.</dd>
+    <dt>Backups</dt><dd>In the same folder: <code>settings.json.terminal-effects-first-&lt;date&gt;.bak</code> from before the very first change, which is never overwritten, and <code>settings.json.terminal-effects.bak</code> from before the last session with changes.</dd>
+    <dt>Data of the program</dt><dd>Shaders, themes, the remembered originals and the colors of the window (<code>appearance.txt</code>) are in <code>%LOCALAPPDATA%\Terminal Effects</code>.</dd>
+    <dt>Fonts</dt><dd>The LCD and DOS fonts are installed for your account as soon as they are needed.</dd>
+  </dl>
+  <h4>Uninstalling</h4>
+  <p>Use <i>Settings &gt; Apps &gt; Installed apps</i>. The effects, the fonts and the profiles you added with the program are removed, and your other profiles get their previous font and colors back. Your own themes and the backups are kept.</p>
+</section>
+
+<section id="limits">
+  <h2>Please note</h2>
+  <div class="note"><b>Photosensitivity.</b> Flicker, jitter and moving lines can be unpleasant and may trigger seizures in people with photosensitive epilepsy. Set everything under <i>Interference</i> and the <i>Drift</i> of the scanlines to 0 if that concerns you.</div>
+  <div class="note"><b>Experimental feature of Windows Terminal.</b> The effects rely on its custom pixel shaders. Microsoft calls them <a href="https://learn.microsoft.com/windows/terminal/customize-settings/profile-appearance#pixel-shader-effects">an experimental feature whose continued existence is not guaranteed</a>. If a future version changes or removes them, the effects may stop working.</div>
+  <p>The program is free software, provided "as is" and without warranty of any kind. See <a href="#about">About</a> for the disclaimer and the licenses.</p>
+</section>
+
+<section id="about">
+  <h2>About</h2>
+  <p>The same text as in the README of the project.</p>
+  <h3>Thank you</h3>
+  {{readme:Thank you}}
+  <h3>Licenses</h3>
+  {{readme:Licenses}}
+  <h3>Disclaimer</h3>
+  {{readme:Disclaimer}}
+</section>
+</div>
+</div>
+</main>
+
+<footer>
+  <p>Manual for version {{version}}. <a href="https://github.com/msto63/Terminal-Effects">Terminal Effects</a> is available under the MIT License. The CRT shader is based on <a href="https://github.com/hanachiru/wt-crt-effect">wt-crt-effect</a> by hanachiru, and <a href="https://github.com/Swordfish90/cool-retro-term">cool-retro-term</a> by Filippo Scognamiglio was the inspiration.</p>
+  <p>The headings on the CRT use the font WT DOS VGA 9x16, adapted from the <a href="https://int10h.org/oldschool-pc-fonts/">Ultimate Oldschool PC Font Pack</a> by VileR, (c) 2016-2020, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Change: renamed. The pictures show this and other fonts of the program; they are listed in its licenses. Names of companies and devices only tell what a look is modeled on.</p>
+</footer>
+
+<script>
+{
+  // Switch between the two looks and remember the choice
+  const buttons = document.querySelectorAll('[data-look]');
+  const show = () => buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.look === document.documentElement.dataset.mode));
+  buttons.forEach(b => b.addEventListener('click', () => {
+    document.documentElement.dataset.mode = b.dataset.look;
+    try { localStorage.setItem('wte-manual', b.dataset.look); } catch (e) { }
+    show();
+  }));
+  show();
+
+  // Mark the current section in the contents
+  const links = new Map([...document.querySelectorAll('.toc a')].map(a => [a.hash.slice(1), a]));
+  const seen = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) links.forEach((a, id) => a.classList.toggle('here', id === e.target.id));
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('section[id]').forEach(s => seen.observe(s));
+}
+</script>
+</body>
+</html>

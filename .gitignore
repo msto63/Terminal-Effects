@@ -1,0 +1,15 @@
+# Build output (published as GitHub releases)
+/dist/
+
+# Personal screenshots and shortcuts
+/screenshots/
+*.url
+
+*.bak
+
+# OS / editor cruft
+Thumbs.db
+desktop.ini
+.DS_Store
+.vs/
+*.user

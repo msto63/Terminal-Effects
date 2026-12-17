@@ -1,0 +1,7 @@
+# Text is stored with LF and checked out with CRLF, because all tools of this project run on Windows
+* text=auto eol=crlf
+
+*.ico  binary
+*.png  binary
+*.ttf  binary
+*.webp binary

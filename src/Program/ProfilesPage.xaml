@@ -1,0 +1,38 @@
+<!--
+  ProfilesPage.xaml  -  Content of the page "Profiles"
+
+  Inserted into Page.xaml. ProfilesPage.cs adds a row for each profile.
+
+  Terminal Effects, https://github.com/msto63/Terminal-Effects
+  License: MIT, see LICENSE
+-->
+<Grid Grid.Row="2">
+  <Grid.RowDefinitions>
+    <RowDefinition Height="Auto"/>
+    <RowDefinition Height="*"/>
+    <RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <StackPanel Margin="22,14,22,10">
+    <TextBlock Text="YOUR TERMINAL PROFILES" Foreground="{StaticResource TextDim}" FontSize="10.5" FontWeight="SemiBold"/>
+    <TextBlock Text="Changes also apply to terminals that are already open." Foreground="{StaticResource TextDim}" FontSize="11.5" TextWrapping="Wrap" Margin="0,4,0,0"/>
+  </StackPanel>
+  <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="16,0,8,0">
+    <Border Background="{StaticResource Card}" BorderBrush="{StaticResource CardEdge}" BorderThickness="1" CornerRadius="10"
+            Padding="16,9,6,9" Margin="6,0,12,10" VerticalAlignment="Top">
+      <StackPanel x:Name="ProfileList"/>
+    </Border>
+  </ScrollViewer>
+  <StackPanel x:Name="AddPanel" Grid.Row="2" Margin="22,6,22,14">
+    <TextBlock Text="ADD A PROFILE" Foreground="{StaticResource TextDim}" FontSize="10.5" FontWeight="SemiBold" Margin="0,0,0,6"/>
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="Auto"/>
+      </Grid.ColumnDefinitions>
+      <ComboBox x:Name="ShellBox"/>
+      <Button x:Name="AddCrtBtn" Grid.Column="1" Content="Add with CRT" Margin="6,0,0,0"/>
+      <Button x:Name="AddLcdBtn" Grid.Column="2" Content="Add with LCD" Margin="6,0,0,0"/>
+    </Grid>
+  </StackPanel>
+</Grid>
